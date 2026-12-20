@@ -8744,10 +8744,14 @@ function applyNavigation() { // Waits for localsite.js 'localStart' variable so 
     if (localStorage.state == "GA") {
         showClassInline(".garesource");
     }
-    if (document.title) {
-        document.title = localsiteTitle + " - " + document.title;
-    } else {
+    // Puts the site's name before the page's title, unless the title already starts with it ("DreamStudio - Found a Stone").
+    const pageTitle = document.title.trim();
+    const afterSiteName = pageTitle.slice(localsiteTitle.length);
+    const startsWithSiteName = pageTitle.toLowerCase().startsWith(localsiteTitle.toLowerCase()) && !/^[\p{L}\p{N}]/u.test(afterSiteName);
+    if (!pageTitle) {
         document.title = localsiteTitle;
+    } else if (!startsWithSiteName) {
+        document.title = localsiteTitle + " - " + pageTitle;
     }
 
     if (location.host.indexOf('model.earth') >= 0) { // Since above might not be detecting model.earth, probably is now.
