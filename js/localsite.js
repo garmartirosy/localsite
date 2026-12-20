@@ -5167,9 +5167,9 @@ function loadIntoDiv(pageFolder,divID,html,callback) {
         thediv.appendChild(newcontent.firstChild);
     }
 
-    document.getElementById(divID).style.display = "block";
+    document.getElementById(divID).style.display = "flow-root";
     document.getElementById(divID).style.position = "relative"; // So upper right eye icon remains within div.
-    document.getElementById(divID).style.overflow = "auto"; // Prevents text from falling below adjacent float.
+    // flow-root keeps the text beside an adjacent float. Avoid overflow:auto here: it cuts off content at the div edge and lets it slide sideways.
 
     //alert("climbpath works for deeper: " + climbpath);
     //alert("pageFolder shows path: " + pageFolder);
@@ -9655,7 +9655,7 @@ function defineLaunchCMS() {
         }
 
         // flow-root with auto width keeps it beside a floated column (e.g. the projects page's Issues
-        // widget), the width the Markdown above it gets from overflow:auto, rather than running under it.
+        // widget), the width the Markdown above it gets from its own flow-root (loadIntoDiv), rather than running under it.
         ncRoot.style.display = 'flow-root';
         ncRoot.style.position = 'relative';
         ncRoot.style.width = '';
